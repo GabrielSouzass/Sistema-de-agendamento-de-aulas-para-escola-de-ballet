@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Studio de — Agendamentos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Studio Ballet</h1>
+  <span>Sistema de Agendamento</span>
+</header>
+
+<div class="container">
+
+  <!-- Formulário -->
+  <div class="card">
+    <h2 id="form-title">Novo Agendamento</h2>
+
+    <label>Nome do aluno</label>
+    <input type="text" id="input-nome" placeholder="Ex: Maria Silva" />
+
+    <label>Turma</label>
+    <select id="input-turma">
+      <option value="Baby Class">Baby Class</option>
+      <option value="Pré-Primary">Pré-Primary</option>
+      <option value="Primary">Primary</option>
+      <option value="Adulto">Adulto</option>
+    </select>
+
+    <label>Dia da semana</label>
+    <select id="input-dia">
+      <option value="Segunda-feira">Segunda-feira</option>
+      <option value="Terça-feira">Terça-feira</option>
+      <option value="Quarta-feira">Quarta-feira</option>
+      <option value="Quinta-feira">Quinta-feira</option>
+      <option value="Sexta-feira">Sexta-feira</option>
+      <option value="Sábado">Sábado</option>
+    </select>
+
+    <label>Horário</label>
+    <input type="time" id="input-horario" />
+
+    <button class="btn btn-primary" id="btn-salvar">Agendar Aula</button>
+    <button class="btn btn-outline" id="btn-cancelar" style="display:none;">Cancelar edição</button>
+  </div>
+
+  <!-- Lista -->
+  <div class="card">
+    <div class="list-header">
+      <h2 style="border:none; padding:0; margin:0;">Agendamentos</h2>
+      <span class="badge-count" id="badge-count">0</span>
+    </div>
+
+    <div class="filter-row">
+      <select id="filtro-turma">
+        <option value="">Todas as turmas</option>
+        <option value="Baby Class">Baby Class</option>
+        <option value="Pré-Primary">Pré-Primary</option>
+        <option value="Primary">Primary</option>
+        <option value="Adulto">Adulto</option>
+      </select>
+      <select id="filtro-dia">
+        <option value="">Todos os dias</option>
+        <option value="Segunda-feira">Segunda</option>
+        <option value="Terça-feira">Terça</option>
+        <option value="Quarta-feira">Quarta</option>
+        <option value="Quinta-feira">Quinta</option>
+        <option value="Sexta-feira">Sexta</option>
+        <option value="Sábado">Sábado</option>
+      </select>
+    </div>
+
+    <div id="lista"></div>
+  </div>
+</div>
+
+<!-- Modal de confirmação de remoção -->
+<div class="modal-overlay" id="modal-remover">
+  <div class="modal">
+    <h3>Remover agendamento?</h3>
+    <p style="font-size:0.88rem; color:var(--text-muted);">Esta ação não pode ser desfeita.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="btn-cancelar-modal">Cancelar</button>
+      <button class="btn btn-danger" id="btn-confirmar-remocao">Remover</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
